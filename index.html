@@ -1,0 +1,269 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Nuestra mascota</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;background:#7a4a2b}
+#app{position:relative;max-width:480px;height:100dvh;margin:0 auto;overflow:hidden;background:#bfe3f5}
+.scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 62%;opacity:0;transition:opacity .7s ease;transform-origin:50% 78%}
+.scene.on{opacity:1;animation:breathe 3.6s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1.02)}50%{transform:scale(1.045)}}
+.scene.jump{animation:jump .8s ease}
+@keyframes jump{0%{transform:scale(1.03) translateY(0)}35%{transform:scale(1.06) translateY(-16px)}100%{transform:scale(1.03) translateY(0)}}
+#shade{position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(180deg,transparent,rgba(90,45,15,.55));pointer-events:none}
+.top{position:absolute;top:calc(env(safe-area-inset-top) + 14px);left:16px;right:16px;display:flex;gap:12px;align-items:flex-start;z-index:5}
+.avatar{width:86px;height:104px;border-radius:44px;background:rgba(255,255,255,.28);backdrop-filter:blur(6px);border:2px solid rgba(255,255,255,.65);overflow:hidden;flex:none;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.avatar img{width:100%;height:78px;object-fit:cover;object-position:center 38%}
+.avatar div{text-align:center;color:#fff;font-size:18px;line-height:22px;text-shadow:0 1px 4px rgba(0,0,0,.4)}
+.namebox{flex:1;padding-top:8px;min-width:0}
+h1{margin:0;color:#fff;font-size:38px;font-weight:900;letter-spacing:.2px;text-shadow:0 2px 10px rgba(70,110,140,.45);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.levelbar{margin-top:8px;height:26px;border-radius:14px;background:rgba(90,150,230,.75);border:2px solid rgba(255,255,255,.8);position:relative;overflow:hidden;max-width:230px}
+.levelbar i{position:absolute;inset:0;width:0;background:linear-gradient(90deg,#5db9ff,#8fd0ff);transition:width .6s}
+.levelbar span{position:relative;display:block;text-align:center;color:#fff;font-weight:800;font-size:15px;line-height:23px;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+.levelbar b{position:absolute;left:4px;top:1px;z-index:2;background:#2f8fe8;color:#fff;border-radius:50%;width:21px;height:21px;text-align:center;font-size:13px;line-height:21px}
+.rail{position:absolute;right:14px;top:calc(env(safe-area-inset-top) + 118px);z-index:5;display:flex;flex-direction:column;gap:14px;align-items:center}
+.rail .pill{background:rgba(70,90,105,.42);backdrop-filter:blur(8px);border:1.5px solid rgba(255,255,255,.5);border-radius:34px;padding:12px 8px;display:flex;flex-direction:column;gap:18px;align-items:center}
+.rail button{border:0;background:transparent;font-size:34px;cursor:pointer;filter:drop-shadow(0 3px 5px rgba(0,0,0,.3));padding:2px}
+.coins{color:#fff;font-weight:900;font-size:15px;background:rgba(255,170,40,.9);border-radius:12px;padding:1px 9px;margin-top:-14px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.gear{width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.35);backdrop-filter:blur(6px);border:1.5px solid rgba(255,255,255,.6);font-size:30px}
+.presence{position:absolute;left:16px;top:calc(env(safe-area-inset-top) + 132px);z-index:5;display:flex;flex-direction:column;gap:7px}
+.presence div{background:rgba(255,255,255,.78);backdrop-filter:blur(6px);border-radius:16px;padding:6px 12px;font-weight:800;color:#3a4a55;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#bbb;margin-right:6px}
+.dot.on{background:#35c759}
+.toys{position:absolute;left:0;right:0;bottom:238px;z-index:4;display:flex;justify-content:space-between;padding:0 26px;font-size:52px;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}
+.toys span{animation:bob 2.8s ease-in-out infinite}
+.toys span:nth-child(2){animation-delay:.7s}.toys span:nth-child(3){animation-delay:1.3s}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-9px) rotate(5deg)}}
+.bottom{position:absolute;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom) + 76px);z-index:6;background:rgba(120,70,35,.42);backdrop-filter:blur(10px);border:1.5px solid rgba(255,255,255,.45);border-radius:38px;padding:16px 10px 20px;display:flex;justify-content:space-around}
+.stat{border:0;background:transparent;cursor:pointer;text-align:center;padding:0}
+.ring{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font-size:50px;margin:0 auto;box-shadow:inset 0 0 0 7px rgba(255,255,255,.75),0 8px 20px rgba(0,0,0,.25);transition:transform .15s}
+.stat:active .ring{transform:scale(.92)}
+.ring.pink{background:radial-gradient(circle at 35% 30%,#ffd7ea,#ff8fc0)}
+.ring.orange{background:radial-gradient(circle at 35% 30%,#ffcf9e,#f58a2e)}
+.ring.blue{background:radial-gradient(circle at 35% 30%,#bcd6ff,#6d8fe8)}
+.pct{display:inline-block;margin-top:-16px;position:relative;color:#fff;font-weight:900;font-size:16px;border-radius:11px;padding:2px 14px;box-shadow:0 3px 8px rgba(0,0,0,.25)}
+.pct.pink{background:#f27ba7}.pct.orange{background:#e86a5e}.pct.blue{background:#7ea6e8}
+.stat small{display:block;color:#fff;font-weight:800;margin-top:5px;text-shadow:0 1px 4px rgba(0,0,0,.45);font-size:13px}
+.stat.locked{opacity:.55}
+.actions{position:absolute;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom) + 12px);z-index:6;display:flex;gap:10px;justify-content:center}
+.actions button{flex:1;border:0;border-radius:26px;padding:13px 4px;background:rgba(60,35,18,.55);backdrop-filter:blur(8px);color:#fff;font-weight:900;font-size:16px;cursor:pointer;border:1.5px solid rgba(255,255,255,.35)}
+.actions button:active{transform:scale(.96)}
+.actions button.locked{opacity:.5}
+#toast{position:absolute;left:50%;top:24%;transform:translateX(-50%) translateY(-8px);z-index:20;background:rgba(255,255,255,.95);color:#33424e;font-weight:800;border-radius:20px;padding:12px 20px;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:.35s;max-width:86%;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.heart{position:absolute;z-index:8;font-size:30px;pointer-events:none;animation:float 1.6s ease-out forwards}
+@keyframes float{to{transform:translateY(-150px) scale(1.5) rotate(14deg);opacity:0}}
+.sheet{position:absolute;inset:0;z-index:30;background:rgba(40,25,15,.45);backdrop-filter:blur(4px);display:none;align-items:flex-end}
+.sheet.open{display:flex}
+.card{background:#fff8f0;width:100%;border-radius:30px 30px 0 0;padding:22px 20px calc(env(safe-area-inset-bottom) + 22px);max-height:82dvh;overflow:auto}
+.card h2{margin:0 0 6px;color:#4a3423}
+.card p{color:#7a675a;margin:4px 0 14px}
+.card label{font-weight:800;color:#5a4636;font-size:14px}
+.card input{width:100%;border:2px solid #ecd9c4;border-radius:16px;padding:14px;font-size:18px;margin:6px 0 14px;background:#fff}
+.roles{display:flex;gap:10px;margin-bottom:14px}
+.roles button{flex:1;border:2px solid #ecd9c4;background:#fff;border-radius:18px;padding:14px;font-size:17px;font-weight:900;cursor:pointer;color:#5a4636}
+.roles button.sel{border-color:#f58a2e;background:#fff1e2}
+.big{width:100%;border:0;border-radius:20px;padding:16px;background:linear-gradient(135deg,#ff9d4d,#f56f8f);color:#fff;font-size:19px;font-weight:900;cursor:pointer;box-shadow:0 8px 20px rgba(245,111,143,.4)}
+.ghost{width:100%;border:0;background:transparent;color:#8a7462;font-weight:800;padding:12px;cursor:pointer;font-size:15px}
+.log div{padding:9px 2px;border-bottom:1px solid #f0e2d2;color:#5a4636;font-size:15px}
+.log span{color:#b09a86;font-size:13px;float:right}
+.shop button{width:100%;text-align:left;border:2px solid #ecd9c4;background:#fff;border-radius:18px;padding:14px;margin-bottom:10px;font-size:16px;font-weight:800;color:#5a4636;cursor:pointer}
+.shop button:disabled{opacity:.55}
+.code{font-size:30px;font-weight:900;letter-spacing:5px;text-align:center;background:#fff1e2;border-radius:18px;padding:14px;color:#c25e1e;margin:10px 0}
+#welcome{position:absolute;inset:0;z-index:40;display:none}
+#welcome.open{display:block}
+#welcome .card{position:absolute;left:0;right:0;bottom:0}
+@media (max-height:700px){.ring{width:78px;height:78px;font-size:40px}.bottom{bottom:calc(env(safe-area-inset-bottom) + 68px);padding:12px 8px 16px}.toys{bottom:205px;font-size:42px}h1{font-size:32px}}
+</style></head><body>
+<div id="app">
+  <img class="scene on" id="sc-husky" src="assets/husky.webp" alt="">
+  <img class="scene" id="sc-comer" src="assets/comer.webp" alt="">
+  <img class="scene" id="sc-bano" src="assets/bano.webp" alt="">
+  <img class="scene" id="sc-dormir" src="assets/dormir.webp" alt="">
+  <div id="shade"></div>
+  <div class="top">
+    <div class="avatar"><img src="assets/husky.webp" alt=""><div>▾</div></div>
+    <div class="namebox"><h1 id="petName">…</h1>
+      <div class="levelbar"><b id="lvl">1</b><i id="xpfill"></i><span id="xptext">0/100</span></div>
+    </div>
+  </div>
+  <div class="presence" id="presence"></div>
+  <div class="rail">
+    <button class="gear" id="btnLog" aria-label="Registro">⚙️</button>
+    <div class="pill">
+      <button id="btnCoins" aria-label="Monedas">🪙</button><div class="coins" id="coins">0</div>
+      <button id="btnShop" aria-label="Mejoras">👕</button>
+      <button id="btnShare" aria-label="Compartir">💌</button>
+    </div>
+  </div>
+  <div class="toys"><span>🎾</span><span>🦴</span><span>🌭</span></div>
+  <div class="bottom">
+    <button class="stat" data-act="caricias"><div class="ring pink">😄</div><span class="pct pink" id="pctFel">0 %</span><small>Felicidad</small></button>
+    <button class="stat" data-act="comer" id="statComer"><div class="ring orange">🍽️</div><span class="pct orange" id="pctCom">0 %</span><small>Comida</small></button>
+    <button class="stat" data-act="banar" id="statBanar"><div class="ring blue">🚿</div><span class="pct blue" id="pctDuc">0 %</span><small>Ducha</small></button>
+  </div>
+  <div class="actions">
+    <button data-act="pasear" id="btnPasear">🦮 Pasear</button>
+    <button data-act="jugar" id="btnJugar">🎾 Jugar</button>
+    <button data-act="dormir" id="btnDormir">🌙 Dormir</button>
+  </div>
+  <div id="toast"></div>
+
+  <div id="welcome"><div class="card">
+    <h2>🐾 Adoptad vuestro husky</h2>
+    <p>Un solo perro para los dos, sincronizado en vivo en vuestros móviles. Elegid su nombre entre los dos.</p>
+    <label>Nombre de la mascota</label><input id="inPet" maxlength="20" placeholder="Ej.: Rocky, Luna, Coco…">
+    <label>Tu nombre</label><input id="inName" maxlength="20" placeholder="Tu nombre">
+    <label>Tu papel</label>
+    <div class="roles"><button id="roleSol" class="sel">☀️ Sol<br><small>comida y paseo</small></button><button id="roleLuna">🌙 Luna<br><small>baño y juego</small></button></div>
+    <button class="big" id="btnCreate">Adoptar juntos 💛</button>
+    <button class="ghost" id="btnShowJoin">Mi pareja ya lo adoptó, tengo código</button>
+    <div id="joinBox" style="display:none">
+      <label>Código de vuestra mascota</label><input id="inCode" maxlength="6" style="text-transform:uppercase" placeholder="ABC123">
+      <button class="big" id="btnJoin">Entrar a cuidarle</button>
+    </div>
+  </div></div>
+
+  <div class="sheet" id="sheetLog"><div class="card"><h2>💌 Quién ha hecho qué</h2><div class="log" id="log"></div><button class="ghost" data-close>Cerrar</button></div></div>
+  <div class="sheet" id="sheetShop"><div class="card"><h2>👕 Mejoras entre los dos</h2><p id="shopCoins"></p><div class="shop" id="shop"></div><button class="ghost" data-close>Cerrar</button></div></div>
+  <div class="sheet" id="sheetShare"><div class="card"><h2>💌 Invita a tu pareja</h2><p>Comparte este código o enlace y cuidáis al mismo perro, cada uno desde su móvil.</p><div class="code" id="shareCode"></div><button class="big" id="btnCopy">Copiar enlace</button><button class="ghost" data-close>Cerrar</button></div></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const API_HOSTS=["https://mascota.recurretumulta.online","https://mascota-pareja.danielsanchezverdasco.workers.dev"];
+let apiHost=localStorage.getItem("mascotaHost")||API_HOSTS[0];
+async function api(path,body){
+  let lastErr;
+  for(const host of [apiHost,...API_HOSTS.filter(h=>h!==apiHost)]){
+    try{
+      const ctl=new AbortController(); const t=setTimeout(()=>ctl.abort(),9000);
+      const r=await fetch(host+path,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body||{}),signal:ctl.signal});
+      clearTimeout(t);
+      const d=await r.json().catch(()=>({}));
+      if(!r.ok) throw Object.assign(new Error(d.error||"Error"),{api:true});
+      apiHost=host; localStorage.setItem("mascotaHost",host);
+      return d;
+    }catch(e){ if(e.api) throw e; lastErr=e; }
+  }
+  throw new Error("Sin conexión con vuestra mascota, reintenta");
+}
+let sess=null; try{sess=JSON.parse(localStorage.getItem("mascotaSess")||"null")}catch(e){}
+let state=null, roleSel="sol", lastLogT=0, sceneTimer=null;
+const UPGRADES={juguete:["🧸 Juguete nuevo",40,"Jugar da más felicidad"],cama:["🛏️ Cama mullida",50,"Recupera energía durmiendo el doble"],comedero:["🍽️ Comedero lento",60,"Mucho más difícil empacharle"],casita:["🏠 Casita bonita",100,"Su rincón favorito, +felicidad diaria"]};
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),3400)}
+function hearts(n=7){const app=$("app");for(let i=0;i<n;i++){const h=document.createElement("div");h.className="heart";h.textContent=["💛","💗","✨","🐾"][i%4];h.style.left=(30+Math.random()*40)+"%";h.style.top=(52+Math.random()*10)+"%";h.style.animationDelay=(i*0.12)+"s";app.appendChild(h);setTimeout(()=>h.remove(),2200)}}
+function pop(f=620){try{const ctx=pop.ctx||(pop.ctx=new (window.AudioContext||window.webkitAudioContext)());const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;o.type="sine";g.gain.setValueAtTime(.12,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.35);o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+.36)}catch(e){} if(navigator.vibrate)navigator.vibrate(25)}
+function showScene(name,hold=4200){
+  document.querySelectorAll(".scene").forEach(s=>s.classList.toggle("on",s.id==="sc-"+name));
+  clearTimeout(sceneTimer);
+  if(name!=="husky"&&name!=="dormir")sceneTimer=setTimeout(()=>{if(state&&!state.sleeping)showScene("husky",0)},hold);
+}
+function jump(){const s=document.querySelector(".scene.on");if(s){s.classList.remove("jump");void s.offsetWidth;s.classList.add("jump")}}
+function render(st,fromPoll){
+  state=st;
+  $("petName").textContent=st.petName;
+  $("lvl").textContent=st.level;
+  $("xptext").textContent=st.xp+"/"+(st.level*100);
+  $("xpfill").style.width=Math.min(100,st.xp/(st.level*100)*100)+"%";
+  $("coins").textContent=st.coins;
+  $("pctFel").textContent=Math.round(st.stats.felicidad)+" %";
+  $("pctCom").textContent=Math.round(st.stats.saciedad)+" %";
+  $("pctDuc").textContent=Math.round(st.stats.limpieza)+" %";
+  const me=st.me;
+  $("statComer").classList.toggle("locked",me!=="sol");
+  $("statBanar").classList.toggle("locked",me!=="luna");
+  $("btnPasear").classList.toggle("locked",me!=="sol");
+  $("btnJugar").classList.toggle("locked",me!=="luna");
+  $("btnDormir").textContent=st.sleeping?"☀️ Despertar":"🌙 Dormir";
+  $("presence").innerHTML=["sol","luna"].map(r=>{
+    const p=st.players[r];
+    return `<div>${r==="sol"?"☀️":"🌙"} ${p?p.name:"esperando pareja"} <span class="dot ${p&&p.online?"on":""}"></span>${r===me?"(tú)":""}</div>`;
+  }).join("");
+  $("log").innerHTML=st.log.map(l=>`<div>${l.who?"<b>"+l.who+"</b> ":""}${l.text}<span>${new Date(l.t).toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"})}</span></div>`).join("")||"<div>Todavía nada</div>";
+  $("shareCode").textContent=st.code;
+  if(st.sleeping)showScene("dormir",0);
+  else if(document.querySelector("#sc-dormir.on"))showScene("husky",0);
+  const newest=st.log[0];
+  if(fromPoll&&newest&&newest.t>lastLogT&&lastLogT>0&&newest.who&&st.players[me]&&newest.who!==st.players[me].name){
+    toast("💌 "+newest.who+" "+newest.text); hearts(5);
+    if(newest.text.includes("comer"))showScene("comer");
+    else if(newest.text.includes("bañó"))showScene("bano");
+    else jump();
+  }
+  if(newest)lastLogT=Math.max(lastLogT,newest.t);
+  renderShop();
+}
+function renderShop(){
+  if(!state)return;
+  $("shopCoins").textContent="Tenéis "+state.coins+" monedas entre los dos.";
+  $("shop").innerHTML=Object.entries(UPGRADES).map(([k,[label,cost,desc]])=>{
+    const owned=state.upgrades[k];
+    return `<button data-buy="${k}" ${owned?"disabled":""}>${label} · ${owned?"ya es vuestra ✓":cost+" 🪙"}<br><small>${desc}</small></button>`;
+  }).join("");
+  document.querySelectorAll("[data-buy]").forEach(b=>b.onclick=async()=>{
+    try{const d=await api("/api/upgrade",{...sess,item:b.dataset.buy});render(d.state);toast("Mejora comprada entre los dos 💛");hearts()}catch(e){toast(e.message)}
+  });
+}
+async function act(a){
+  if(!sess)return;
+  if(a==="dormir"&&state&&state.sleeping)a="despertar";
+  try{
+    const d=await api("/api/action",{...sess,action:a});
+    render(d.state);
+    if(a==="comer"){showScene("comer");pop(440)}
+    else if(a==="banar"){showScene("bano");pop(880)}
+    else if(a==="dormir"){showScene("dormir",0);pop(330)}
+    else{jump();hearts(a==="caricias"?9:6);pop(660)}
+    if(d.msg)toast("💛 "+d.msg);
+  }catch(e){toast(e.message)}
+}
+document.querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>act(b.dataset.act));
+$("app").addEventListener("click",e=>{
+  if(e.target.classList.contains("scene")&&sess){hearts(6);jump();pop(760)}
+});
+$("roleSol").onclick=()=>{roleSel="sol";$("roleSol").classList.add("sel");$("roleLuna").classList.remove("sel")};
+$("roleLuna").onclick=()=>{roleSel="luna";$("roleLuna").classList.add("sel");$("roleSol").classList.remove("sel")};
+$("btnShowJoin").onclick=()=>{$("joinBox").style.display="block"};
+function enter(d){
+  sess={code:d.code||(d.state&&d.state.code),token:d.token};
+  localStorage.setItem("mascotaSess",JSON.stringify(sess));
+  $("welcome").classList.remove("open");
+  render(d.state);
+}
+$("btnCreate").onclick=async()=>{
+  const pet=$("inPet").value.trim(), name=$("inName").value.trim();
+  if(!pet)return toast("Elegid primero el nombre de vuestra mascota 🐾");
+  if(!name)return toast("Pon tu nombre");
+  try{const d=await api("/api/create",{petName:pet,name,role:roleSel});enter(d);hearts(12);toast("¡Habéis adoptado a "+pet+"! Comparte el código con tu pareja 💌");$("sheetShare").classList.add("open")}
+  catch(e){toast(e.message)}
+};
+$("btnJoin").onclick=async()=>{
+  const code=$("inCode").value.trim().toUpperCase(), name=$("inName").value.trim();
+  if(code.length!==6)return toast("Pon el código de 6 caracteres");
+  if(!name)return toast("Pon tu nombre");
+  try{const d=await api("/api/join",{code,name});enter({...d,code});hearts(12);toast("Ya cuidáis al mismo perro, entre los dos 💛")}
+  catch(e){toast(e.message)}
+};
+$("btnLog").onclick=()=>$("sheetLog").classList.add("open");
+$("btnShop").onclick=()=>$("sheetShop").classList.add("open");
+$("btnCoins").onclick=()=>$("sheetShop").classList.add("open");
+$("btnShare").onclick=()=>$("sheetShare").classList.add("open");
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>b.closest(".sheet").classList.remove("open"));
+$("btnCopy").onclick=async()=>{
+  const link=location.origin+location.pathname+"?sala="+(state?state.code:"");
+  try{await navigator.share({title:"Nuestra mascota",text:"Adoptemos y cuidemos a nuestro husky entre los dos 🐾",url:link})}
+  catch(e){try{await navigator.clipboard.writeText(link);toast("Enlace copiado 💌")}catch(_){toast(link)}}
+};
+const salaParam=new URLSearchParams(location.search).get("sala");
+if(salaParam){$("joinBox").style.display="block";$("inCode").value=salaParam.toUpperCase()}
+async function boot(){
+  if(sess&&sess.code&&sess.token){
+    try{const d=await api("/api/state",sess);render(d.state);return}
+    catch(e){sess=null;localStorage.removeItem("mascotaSess")}
+  }
+  $("welcome").classList.add("open");
+}
+boot();
+setInterval(async()=>{if(sess){try{const d=await api("/api/state",sess);render(d.state,true)}catch(e){}}},2500);
+window.render_game_to_text=()=>JSON.stringify(state);
+</script></body></html>
