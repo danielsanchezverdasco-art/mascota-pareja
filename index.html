@@ -82,6 +82,12 @@ h1{margin:0;color:#fff;font-size:30px;font-weight:900;letter-spacing:.2px;text-s
 @keyframes kibbleFall{to{transform:translateY(120px) rotate(160deg);opacity:0}}
 .pawprint{position:absolute;z-index:8;font-size:24px;pointer-events:none;animation:pawFade 2s ease-out forwards}
 @keyframes pawFade{to{transform:translateY(26px) scale(1.3);opacity:0}}
+#brain{position:absolute;left:50%;top:15%;transform:translateX(-50%);z-index:7;background:rgba(255,255,255,.92);color:#4a3423;font-weight:800;font-size:14px;border-radius:20px;padding:9px 14px;max-width:82%;text-align:center;box-shadow:0 8px 22px rgba(0,0,0,.18);pointer-events:none}
+#brain small{display:block;color:#9a7a5f;font-size:11px;text-transform:uppercase;letter-spacing:.6px}
+#night{position:absolute;inset:0;z-index:3;background:linear-gradient(180deg,rgba(20,35,90,.42),rgba(10,15,50,.30));pointer-events:none;opacity:0;transition:opacity 1s}
+.menuGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.menuGrid button{border:2px solid #ecd9c4;background:#fff;border-radius:18px;padding:14px 8px;font-size:16px;font-weight:900;color:#5a4636;cursor:pointer}
+.menuGrid button small{display:block;font-weight:700;color:#9a7a5f;margin-top:4px;font-size:12px}
 @media (max-height:700px){.ring{width:40px;height:40px;font-size:21px}h1{font-size:26px}}
 </style></head><body>
 <div id="app">
@@ -95,6 +101,19 @@ h1{margin:0;color:#fff;font-size:30px;font-weight:900;letter-spacing:.2px;text-s
   <img class="scene" id="sc-mirada" src="assets/mirada.webp" alt="">
   <img class="scene" id="sc-salto" src="assets/salto.webp" alt="">
   <img class="scene" id="sc-empacho" src="assets/empacho.webp" alt="">
+  <img class="scene" id="sc-comida-pienso" src="assets/comida-pienso.webp" alt="">
+  <img class="scene" id="sc-comida-pollo" src="assets/comida-pollo.webp" alt="">
+  <img class="scene" id="sc-comida-salmon" src="assets/comida-salmon.webp" alt="">
+  <img class="scene" id="sc-comida-fruta" src="assets/comida-fruta.webp" alt="">
+  <img class="scene" id="sc-juguete-pollo" src="assets/juguete-pollo.webp" alt="">
+  <img class="scene" id="sc-juguete-cuerda" src="assets/juguete-cuerda.webp" alt="">
+  <img class="scene" id="sc-juguete-peluche" src="assets/juguete-peluche.webp" alt="">
+  <img class="scene" id="sc-juguete-frisbee" src="assets/juguete-frisbee.webp" alt="">
+  <img class="scene" id="sc-aseo-lavar" src="assets/aseo-lavar.webp" alt="">
+  <img class="scene" id="sc-aseo-peinar" src="assets/aseo-peinar.webp" alt="">
+  <img class="scene" id="sc-aseo-unas" src="assets/aseo-unas.webp" alt="">
+  <img class="scene" id="sc-aseo-secar" src="assets/aseo-secar.webp" alt="">
+  <div id="night"></div><div id="brain" style="display:none"></div>
   <div id="touch" aria-label="Toca a tu mascota"></div>
   <div id="shade"></div>
   <div class="top">
@@ -124,6 +143,17 @@ h1{margin:0;color:#fff;font-size:30px;font-weight:900;letter-spacing:.2px;text-s
   </div>
   <div id="toast"></div>
 
+  <div class="sheet" id="sheetComida"><div class="card"><h2>🍽️ ¿Qué le damos?</h2><p>☀️ Sol elige la comida. Ojo: pollo llena mucho, fruta y premio empachan menos.</p><div class="menuGrid">
+    <button data-sub="comer-pienso">🥣 Pienso<small>llena normal</small></button><button data-sub="comer-pollo">🍗 Pollo<small>su favorito, llena mucho</small></button>
+    <button data-sub="comer-salmon">🐟 Salmón<small>+salud</small></button><button data-sub="comer-fruta">🥕 Fruta y zanahoria<small>ligero, +salud</small></button>
+    <button data-sub="comer-premio">🦴 Premio<small>poco, mucha felicidad</small></button></div><button class="ghost" data-close>Cerrar</button></div></div>
+  <div class="sheet" id="sheetJuguetes"><div class="card"><h2>🧸 Juguetes</h2><p>🌙 Luna elige juguete. Cada uno le cansa y le ensucia distinto.</p><div class="menuGrid">
+    <button data-sub="jugar-pelota">🎾 Pelota<small>clásico</small></button><button data-sub="jugar-pollo">🐔 Pollo de goma<small>salta y muerde</small></button>
+    <button data-sub="jugar-cuerda">🪢 Cuerda<small>a tirar</small></button><button data-sub="jugar-peluche">🧸 Peluche<small>abrazo tranquilo</small></button>
+    <button data-sub="jugar-frisbee">🥏 Frisbee<small>el que más cansa</small></button></div><button class="ghost" data-close>Cerrar</button></div></div>
+  <div class="sheet" id="sheetAseo"><div class="card"><h2>🛁 Baño y aseo</h2><p>🌙 Luna le cuida el pelo y las uñas.</p><div class="menuGrid">
+    <button data-sub="aseo-lavar">🛁 Lavar<small>limpieza al 100%</small></button><button data-sub="aseo-peinar">🪮 Peinar<small>pelo suave, le encanta</small></button>
+    <button data-sub="aseo-unas">✂️ Cortar uñas<small>con cuidado, +salud</small></button><button data-sub="aseo-secar">🧖 Secar con toalla<small>calentito y feliz</small></button></div><button class="ghost" data-close>Cerrar</button></div></div>
   <div id="welcome"><div class="card">
     <h2>🐾 Adoptad vuestro husky</h2>
     <p>Un solo perro para los dos, sincronizado en vivo en vuestros móviles. Elegid su nombre entre los dos.</p>
@@ -172,12 +202,12 @@ function fx(cls,txt,n,left,top,size){const app=$("app");for(let i=0;i<n;i++){con
 function showScene(name,hold=6500){
   currentScene=name;
   document.querySelectorAll(".scene").forEach(s=>{s.classList.toggle("on",s.id==="sc-"+name);});
-  const animMap={comer:1,jugar:1,pasear:1,bano:1,empacho:1,dormir:1};
+  const animMap={comer:1,jugar:1,pasear:1,bano:1,empacho:1,dormir:1}; if(name.includes("-"))animMap[name]=1;
   clearInterval(fxTimer);
   const spawn=()=>{
-    if(name==="bano")fx("bubble","",7,32,60,14);
-    else if(name==="jugar")fx("ballfly","🎾",1,14,64);
-    else if(name==="comer")fx("kibble","🟤",4,52,52);
+    if(name==="bano"||name==="aseo-lavar")fx("bubble","",7,32,60,14);
+    else if(name.startsWith("jugar")||name.startsWith("juguete"))fx("ballfly","🎾",1,14,64);
+    else if(name.startsWith("comer")||name.startsWith("comida"))fx("kibble","🟤",4,52,52);
     else if(name==="pasear")fx("pawprint","🐾",2,30,76);
     else if(name==="dormir")fx("zzz","Z",2,58,36);
     else if(name==="empacho")fx("zzz","💨",1,58,44);
@@ -240,13 +270,34 @@ function render(st,fromPoll){
   }).join("");
   $("log").innerHTML=st.log.map(l=>`<div>${l.who?"<b>"+l.who+"</b> ":""}${l.text}<span>${new Date(l.t).toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"})}</span></div>`).join("")||"<div>Todavía nada</div>";
   $("shareCode").textContent=st.code;
+  const hour=new Date().getHours(); $("night").style.opacity=(hour>=21||hour<7)?1:0;
+  if(st.brain){const br=$("brain");br.style.display="block";br.innerHTML="<small>💭 "+st.petName+" está "+st.brain.mood+"</small>"+st.brain.text;
+    if(window._brainSeq!==st.brain.seq){window._brainSeq=st.brain.seq;
+      if(Date.now()>=actionUntil&&!st.sleeping){
+        if(st.brain.desire==="comida")showScene("comida-pienso",4200);
+        else if(st.brain.desire==="juego")showScene("juguete-pollo",4200);
+        else if(st.brain.desire==="dormir")showScene("dormir",4200);
+        else if(st.brain.desire==="ladra"){showScene("salto",1800);pop(300)}
+        else if(st.brain.desire==="ignora")showScene("mirada",3200);
+      }}}
   if(st.sleeping&&Date.now()>=actionUntil)showScene("dormir",0);
   else if(!st.sleeping&&currentScene==="dormir")showScene("husky",0);
   const newest=st.log[0];
   if(fromPoll&&newest&&newest.t>lastLogT&&lastLogT>0&&newest.who&&st.players[me]&&newest.who!==st.players[me].name){
     toast("💌 "+newest.who+" "+newest.text); hearts(5);
-    if(newest.text.includes("comer"))showScene("comer");
-    else if(newest.text.includes("bañó"))showScene("bano");
+    if(newest.text.includes("pienso"))showScene("comida-pienso");
+    else if(newest.text.includes("pollo,")||newest.text.includes("dio pollo"))showScene("comida-pollo");
+    else if(newest.text.includes("salmón"))showScene("comida-salmon");
+    else if(newest.text.includes("zanahoria"))showScene("comida-fruta");
+    else if(newest.text.includes("premio"))showScene("comer");
+    else if(newest.text.includes("peinó"))showScene("aseo-peinar");
+    else if(newest.text.includes("uñas"))showScene("aseo-unas");
+    else if(newest.text.includes("toalla"))showScene("aseo-secar");
+    else if(newest.text.includes("lavó")||newest.text.includes("bañó"))showScene("aseo-lavar");
+    else if(newest.text.includes("pollo de goma"))showScene("juguete-pollo");
+    else if(newest.text.includes("cuerda"))showScene("juguete-cuerda");
+    else if(newest.text.includes("peluche"))showScene("juguete-peluche");
+    else if(newest.text.includes("frisbee"))showScene("juguete-frisbee");
     else if(newest.text.includes("paseo")||newest.text.includes("pasear"))showScene("pasear");
     else if(newest.text.includes("jugó")||newest.text.includes("jugar"))showScene("jugar");
     }
@@ -270,18 +321,23 @@ async function act(a){
   try{
     const d=await api("/api/action",{...sess,action:a});
     render(d.state);
-    if(a==="comer"&&d.msg&&/empach/i.test(d.msg)){showScene("empacho",7000);pop(220)}
-    else if(a==="comer"){showScene("comer");pop(440)}
-    else if(a==="banar"){showScene("bano");pop(880)}
-    else if(a==="jugar"){showScene("jugar");hearts(6);pop(700)}
+    const sceneMap={"comer-pienso":"comida-pienso","comer-pollo":"comida-pollo","comer-salmon":"comida-salmon","comer-fruta":"comida-fruta","comer-premio":"comer","jugar-pelota":"jugar","jugar-pollo":"juguete-pollo","jugar-cuerda":"juguete-cuerda","jugar-peluche":"juguete-peluche","jugar-frisbee":"juguete-frisbee","aseo-lavar":"aseo-lavar","aseo-peinar":"aseo-peinar","aseo-unas":"aseo-unas","aseo-secar":"aseo-secar"};
+    if(a.startsWith("comer")&&d.msg&&/empach/i.test(d.msg)){showScene("empacho",7000);pop(220)}
+    else if(sceneMap[a]){showScene(sceneMap[a]);hearts(5);pop(a.startsWith("aseo")?880:560)}
     else if(a==="pasear"){showScene("pasear");pop(520)}
     else if(a==="dormir"){showScene("dormir",0);pop(330)}
     else if(a==="caricias"){showScene("salto",2600);hearts(11);pop(700)}
-    else{jump();hearts(6);pop(660)}
+    else{hearts(6);pop(660)}
     if(d.msg)toast("💛 "+d.msg);
   }catch(e){toast(e.message)}
 }
-document.querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>act(b.dataset.act));
+document.querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>{
+  if(b.dataset.act==="comer")return $("sheetComida").classList.add("open");
+  if(b.dataset.act==="banar")return $("sheetAseo").classList.add("open");
+  if(b.dataset.act==="jugar")return $("sheetJuguetes").classList.add("open");
+  act(b.dataset.act);
+});
+document.querySelectorAll("[data-sub]").forEach(b=>b.onclick=()=>{b.closest(".sheet").classList.remove("open");act(b.dataset.sub)});
 $("roleSol").onclick=()=>{roleSel="sol";$("roleSol").classList.add("sel");$("roleLuna").classList.remove("sel")};
 $("roleLuna").onclick=()=>{roleSel="luna";$("roleLuna").classList.add("sel");$("roleSol").classList.remove("sel")};
 $("btnShowJoin").onclick=()=>{$("joinBox").style.display="block"};
