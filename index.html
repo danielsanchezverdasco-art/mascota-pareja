@@ -5,11 +5,11 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;background:#7a4a2b}
 #app{position:relative;max-width:480px;height:100dvh;margin:0 auto;overflow:hidden;background:#bfe3f5}
-.scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 58%;opacity:0;transition:opacity .7s ease;transform-origin:50% 78%}
-.scene.on{opacity:1;animation:breathe 3.6s ease-in-out infinite}
-@keyframes breathe{0%,100%{transform:scale(1.02)}50%{transform:scale(1.045)}}
-.scene.jump{animation:jump .8s ease}
-@keyframes jump{0%{transform:scale(1.03) translateY(0)}35%{transform:scale(1.06) translateY(-16px)}100%{transform:scale(1.03) translateY(0)}}
+.scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 58%;opacity:0;transition:opacity .45s ease;transform-origin:50% 80%;transform:translate(var(--tx,0px),var(--ty,0px)) rotate(var(--rot,0deg)) scale(var(--sc,1.07));will-change:transform,opacity}
+.scene.on{opacity:1}
+#touch{position:absolute;left:0;right:0;top:16%;bottom:17%;z-index:4;touch-action:none;cursor:pointer}
+.scene.spin{animation:spinJump .85s cubic-bezier(.3,1.6,.5,1)}
+@keyframes spinJump{0%{transform:translate(var(--tx,0px),var(--ty,0px)) scale(1.07)}40%{transform:translate(var(--tx,0px),calc(var(--ty,0px) - 46px)) rotate(-4deg) scale(1.13)}70%{transform:translate(var(--tx,0px),calc(var(--ty,0px) - 10px)) rotate(3deg) scale(1.1)}100%{transform:translate(var(--tx,0px),var(--ty,0px)) scale(1.07)}}
 #shade{position:absolute;inset:auto 0 0;height:24%;background:linear-gradient(180deg,transparent,rgba(90,45,15,.55));pointer-events:none}
 .top{position:absolute;top:calc(env(safe-area-inset-top) + 14px);left:16px;right:16px;display:flex;gap:12px;align-items:flex-start;z-index:5}
 .avatar{width:58px;height:70px;border-radius:44px;background:rgba(255,255,255,.28);backdrop-filter:blur(6px);border:2px solid rgba(255,255,255,.65);overflow:hidden;flex:none;box-shadow:0 8px 24px rgba(0,0,0,.18)}
@@ -74,20 +74,28 @@ h1{margin:0;color:#fff;font-size:30px;font-weight:900;letter-spacing:.2px;text-s
 #welcome.open{display:block}
 #welcome .card{position:absolute;left:0;right:0;bottom:0}
 
-.scene.anim-comer{animation:eatBob .55s ease-in-out 9}
-@keyframes eatBob{0%,100%{transform:scale(1.04) translateY(0)}50%{transform:scale(1.07) translateY(10px)}}
-.scene.anim-jugar{animation:playLeap .8s ease-in-out 6}
-@keyframes playLeap{0%,100%{transform:scale(1.03) translate(0,0) rotate(0)}30%{transform:scale(1.06) translate(14px,-34px) rotate(2deg)}60%{transform:scale(1.05) translate(-12px,-8px) rotate(-2deg)}}
-.scene.anim-pasear{animation:walkScene 1.1s ease-in-out 6}
-@keyframes walkScene{0%,100%{transform:scale(1.08) translateX(-16px) translateY(0)}25%{transform:scale(1.08) translateX(-5px) translateY(-7px)}50%{transform:scale(1.08) translateX(6px) translateY(0)}75%{transform:scale(1.08) translateX(16px) translateY(-7px)}}
-.scene.anim-bano{animation:bathShake .5s ease-in-out 9}
-@keyframes bathShake{0%,100%{transform:scale(1.04) rotate(0)}25%{transform:scale(1.05) rotate(-1.2deg) translateY(-5px)}75%{transform:scale(1.05) rotate(1.2deg) translateY(-5px)}}
+.scene.anim-comer{animation:eatBob .6s ease-in-out infinite}
+@keyframes eatBob{0%,100%{transform:scale(1.07) translateY(0) rotate(0)}30%{transform:scale(1.09) translateY(14px) rotate(-1deg)}60%{transform:scale(1.08) translateY(4px) rotate(1deg)}}
+.scene.anim-jugar{animation:playLeap .85s ease-in-out infinite}
+@keyframes playLeap{0%,100%{transform:scale(1.07) translate(0,0) rotate(0)}30%{transform:scale(1.11) translate(18px,-44px) rotate(2.5deg)}55%{transform:scale(1.09) translate(4px,-6px) rotate(0)}80%{transform:scale(1.11) translate(-16px,-36px) rotate(-2.5deg)}}
+.scene.anim-pasear{animation:walkScene 1.15s ease-in-out infinite}
+@keyframes walkScene{0%,100%{transform:scale(1.12) translateX(-22px) translateY(0) rotate(-1deg)}25%{transform:scale(1.12) translateX(-7px) translateY(-10px) rotate(1deg)}50%{transform:scale(1.12) translateX(8px) translateY(0) rotate(-1deg)}75%{transform:scale(1.12) translateX(22px) translateY(-10px) rotate(1deg)}}
+.scene.anim-bano{animation:bathShake .55s ease-in-out infinite}
+.scene.anim-empacho{animation:empachoWobble 1.6s ease-in-out infinite}
+@keyframes empachoWobble{0%,100%{transform:scale(1.07) rotate(-1.4deg) translateY(4px)}50%{transform:scale(1.08) rotate(1.4deg) translateY(0)}}
+.scene.anim-dormir{animation:sleepBreathe 3.4s ease-in-out infinite}
+@keyframes sleepBreathe{0%,100%{transform:scale(1.06) translateY(3px)}50%{transform:scale(1.085) translateY(-3px)}}
+@keyframes bathShake{0%,100%{transform:scale(1.07) rotate(0) translateY(0)}25%{transform:scale(1.09) rotate(-1.8deg) translateY(-8px)}75%{transform:scale(1.09) rotate(1.8deg) translateY(-8px)}}
 .bubble{position:absolute;z-index:8;border-radius:50%;background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.95),rgba(170,220,255,.35));border:1.5px solid rgba(255,255,255,.8);pointer-events:none;animation:bubbleUp 1.8s ease-out forwards}
 @keyframes bubbleUp{to{transform:translateY(-190px) translateX(24px) scale(1.35);opacity:0}}
 .ballfly{position:absolute;z-index:8;font-size:44px;pointer-events:none;animation:ballArc 1.5s ease-in-out forwards}
 @keyframes ballArc{0%{transform:translate(0,0) rotate(0)}45%{transform:translate(120px,-170px) rotate(220deg)}100%{transform:translate(210px,-30px) rotate(420deg);opacity:0}}
 .zzz{position:absolute;z-index:8;font-size:30px;font-weight:900;color:#fff;text-shadow:0 2px 8px rgba(60,90,140,.6);pointer-events:none;animation:zzzUp 2.4s ease-out forwards}
 @keyframes zzzUp{to{transform:translateY(-110px) translateX(34px) scale(1.7) rotate(12deg);opacity:0}}
+.kibble{position:absolute;z-index:8;font-size:20px;pointer-events:none;animation:kibbleFall 1.1s ease-in forwards}
+@keyframes kibbleFall{to{transform:translateY(120px) rotate(160deg);opacity:0}}
+.pawprint{position:absolute;z-index:8;font-size:24px;pointer-events:none;animation:pawFade 2s ease-out forwards}
+@keyframes pawFade{to{transform:translateY(26px) scale(1.3);opacity:0}}
 @media (max-height:700px){.ring{width:40px;height:40px;font-size:21px}h1{font-size:26px}}
 </style></head><body>
 <div id="app">
@@ -97,6 +105,11 @@ h1{margin:0;color:#fff;font-size:30px;font-weight:900;letter-spacing:.2px;text-s
   <img class="scene" id="sc-jugar" src="assets/jugar.webp" alt="">
   <img class="scene" id="sc-pasear" src="assets/pasear.webp" alt="">
   <img class="scene" id="sc-dormir" src="assets/dormir.webp" alt="">
+  <img class="scene" id="sc-parpadeo" src="assets/parpadeo.webp" alt="">
+  <img class="scene" id="sc-mirada" src="assets/mirada.webp" alt="">
+  <img class="scene" id="sc-salto" src="assets/salto.webp" alt="">
+  <img class="scene" id="sc-empacho" src="assets/empacho.webp" alt="">
+  <div id="touch" aria-label="Toca a tu mascota"></div>
   <div id="shade"></div>
   <div class="top">
     <div class="avatar"><img src="assets/husky.webp" alt=""><div>▾</div></div>
@@ -164,23 +177,79 @@ async function api(path,body){
   throw new Error("Sin conexión con vuestra mascota, reintenta");
 }
 let sess=null; try{sess=JSON.parse(localStorage.getItem("mascotaSess")||"null")}catch(e){}
-let state=null, roleSel="sol", lastLogT=0, sceneTimer=null;
+let state=null, roleSel="sol", lastLogT=0, sceneTimer=null, actionUntil=0, currentScene="husky", fxTimer=null;
 const UPGRADES={juguete:["🧸 Juguete nuevo",40,"Jugar da más felicidad"],cama:["🛏️ Cama mullida",50,"Recupera energía durmiendo el doble"],comedero:["🍽️ Comedero lento",60,"Mucho más difícil empacharle"],casita:["🏠 Casita bonita",100,"Su rincón favorito, +felicidad diaria"]};
 function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),3400)}
 function hearts(n=7){const app=$("app");for(let i=0;i<n;i++){const h=document.createElement("div");h.className="heart";h.textContent=["💛","💗","✨","🐾"][i%4];h.style.left=(30+Math.random()*40)+"%";h.style.top=(52+Math.random()*10)+"%";h.style.animationDelay=(i*0.12)+"s";app.appendChild(h);setTimeout(()=>h.remove(),2200)}}
 function pop(f=620){try{const ctx=pop.ctx||(pop.ctx=new (window.AudioContext||window.webkitAudioContext)());const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;o.type="sine";g.gain.setValueAtTime(.12,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.35);o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+.36)}catch(e){} if(navigator.vibrate)navigator.vibrate(25)}
 function fx(cls,txt,n,left,top,size){const app=$("app");for(let i=0;i<n;i++){const e=document.createElement("div");e.className=cls;e.textContent=txt;e.style.left=(left+Math.random()*22)+"%";e.style.top=(top+Math.random()*8)+"%";if(size){const z=size+Math.random()*22;e.style.width=z+"px";e.style.height=z+"px"}e.style.animationDelay=(i*0.16)+"s";app.appendChild(e);setTimeout(()=>e.remove(),3000)}}
-function showScene(name,hold=5200){
-  document.querySelectorAll(".scene").forEach(s=>{s.classList.toggle("on",s.id==="sc-"+name);s.classList.remove("anim-comer","anim-jugar","anim-pasear","anim-bano")});
+function showScene(name,hold=6500){
+  currentScene=name;
+  document.querySelectorAll(".scene").forEach(s=>{s.classList.toggle("on",s.id==="sc-"+name);s.classList.remove("anim-comer","anim-jugar","anim-pasear","anim-bano","anim-empacho","anim-dormir","spin")});
   const cur=$("sc-"+name);
-  if(cur&&["comer","jugar","pasear","bano"].includes(name)){void cur.offsetWidth;cur.classList.add("anim-"+name)}
-  if(name==="bano")fx("bubble","",16,34,58,16);
-  if(name==="jugar")fx("ballfly","🎾",1,16,62);
-  if(name==="dormir")fx("zzz","Z",4,58,34);
+  const animMap={comer:"anim-comer",jugar:"anim-jugar",pasear:"anim-pasear",bano:"anim-bano",empacho:"anim-empacho",dormir:"anim-dormir"};
+  if(cur&&animMap[name]){void cur.offsetWidth;cur.classList.add(animMap[name])}
+  clearInterval(fxTimer);
+  const spawn=()=>{
+    if(name==="bano")fx("bubble","",7,32,60,14);
+    else if(name==="jugar")fx("ballfly","🎾",1,14,64);
+    else if(name==="comer")fx("kibble","🟤",4,52,52);
+    else if(name==="pasear")fx("pawprint","🐾",2,30,76);
+    else if(name==="dormir")fx("zzz","Z",2,58,36);
+    else if(name==="empacho")fx("zzz","💨",1,58,44);
+  };
+  if(animMap[name]){spawn();fxTimer=setInterval(spawn,name==="jugar"?1600:1100)}
   clearTimeout(sceneTimer);
-  if(name!=="husky"&&name!=="dormir")sceneTimer=setTimeout(()=>{if(state&&!state.sleeping)showScene("husky",0)},hold);
+  if(hold>0){actionUntil=Date.now()+hold;sceneTimer=setTimeout(()=>{actionUntil=0;if(state&&!state.sleeping)showScene("husky",0)},hold)}
+  else if(name==="husky"||name==="dormir")actionUntil=0;
 }
-function jump(){const s=document.querySelector(".scene.on");if(s){s.classList.remove("jump");void s.offsetWidth;s.classList.add("jump")}}
+function jump(){const s=document.querySelector(".scene.on");if(s){s.classList.remove("spin");void s.offsetWidth;s.classList.add("spin")}}
+/* ---- perro VIVO: movimiento continuo + fotogramas idle ---- */
+const appEl=$("app");let dragX=0,dragY=0,targetX=0,targetY=0,downAt=0,downX=0,downY=0,lastHeart=0;
+function aliveLoop(t){
+  const sec=t/1000;
+  dragX+=(targetX-dragX)*0.12;dragY+=(targetY-dragY)*0.12;
+  const bob=Math.sin(sec*2.1)*7, sway=Math.sin(sec*1.35)*5, rot=Math.sin(sec*1.35)*1.1+(targetX*0.04);
+  const breathe=1.07+Math.sin(sec*2.1)*0.012;
+  appEl.style.setProperty("--tx",(sway+dragX).toFixed(1)+"px");
+  appEl.style.setProperty("--ty",(bob+dragY).toFixed(1)+"px");
+  appEl.style.setProperty("--rot",rot.toFixed(2)+"deg");
+  appEl.style.setProperty("--sc",breathe.toFixed(3));
+  requestAnimationFrame(aliveLoop);
+}
+requestAnimationFrame(aliveLoop);
+const idleSeq=["husky","husky","parpadeo","husky","mirada","husky","husky","parpadeo","mirada","husky"];
+let idleIdx=0;
+setInterval(()=>{
+  if(!sess||!state||state.sleeping||Date.now()<actionUntil)return;
+  if(!["husky","parpadeo","mirada"].includes(currentScene))return;
+  idleIdx=(idleIdx+1)%idleSeq.length;
+  showScene(idleSeq[idleIdx],0);
+},950);
+function heartsAt(x,y,n=7){
+  const r=appEl.getBoundingClientRect();
+  for(let i=0;i<n;i++){const h=document.createElement("div");h.className="heart";h.textContent=["💛","💗","✨","🐾"][i%4];
+    h.style.left=((x-r.left)/r.width*100-4+Math.random()*8)+"%";h.style.top=((y-r.top)/r.height*100-3)+"%";
+    h.style.animationDelay=(i*0.09)+"s";appEl.appendChild(h);setTimeout(()=>h.remove(),2000)}
+}
+function reactTouch(x,y){
+  if(!sess)return;
+  heartsAt(x,y,9);pop(760);
+  if(state&&state.sleeping){jump();return}
+  if(Date.now()>=actionUntil){showScene("salto",1100);setTimeout(()=>{if(Date.now()>=actionUntil-50&&state&&!state.sleeping)showScene("husky",0)},1150)}
+  else jump();
+}
+const touchEl=$("touch");
+touchEl.addEventListener("pointerdown",e=>{downAt=Date.now();downX=e.clientX;downY=e.clientY;touchEl.setPointerCapture(e.pointerId);reactTouch(e.clientX,e.clientY)});
+touchEl.addEventListener("pointermove",e=>{
+  if(!downAt)return;
+  targetX=Math.max(-46,Math.min(46,(e.clientX-downX)*0.45));
+  targetY=Math.max(-30,Math.min(30,(e.clientY-downY)*0.35));
+  if(Date.now()-lastHeart>260){lastHeart=Date.now();heartsAt(e.clientX,e.clientY,2)}
+});
+const endTouch=()=>{downAt=0;targetX=0;targetY=0};
+touchEl.addEventListener("pointerup",endTouch);
+touchEl.addEventListener("pointercancel",endTouch);
 function render(st,fromPoll){
   state=st;
   $("petName").textContent=st.petName;
@@ -203,8 +272,8 @@ function render(st,fromPoll){
   }).join("");
   $("log").innerHTML=st.log.map(l=>`<div>${l.who?"<b>"+l.who+"</b> ":""}${l.text}<span>${new Date(l.t).toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"})}</span></div>`).join("")||"<div>Todavía nada</div>";
   $("shareCode").textContent=st.code;
-  if(st.sleeping)showScene("dormir",0);
-  else if(document.querySelector("#sc-dormir.on"))showScene("husky",0);
+  if(st.sleeping&&Date.now()>=actionUntil)showScene("dormir",0);
+  else if(!st.sleeping&&currentScene==="dormir")showScene("husky",0);
   const newest=st.log[0];
   if(fromPoll&&newest&&newest.t>lastLogT&&lastLogT>0&&newest.who&&st.players[me]&&newest.who!==st.players[me].name){
     toast("💌 "+newest.who+" "+newest.text); hearts(5);
@@ -234,19 +303,18 @@ async function act(a){
   try{
     const d=await api("/api/action",{...sess,action:a});
     render(d.state);
-    if(a==="comer"){showScene("comer");pop(440)}
+    if(a==="comer"&&d.msg&&/empach/i.test(d.msg)){showScene("empacho",7000);pop(220)}
+    else if(a==="comer"){showScene("comer");pop(440)}
     else if(a==="banar"){showScene("bano");pop(880)}
     else if(a==="jugar"){showScene("jugar");hearts(6);pop(700)}
     else if(a==="pasear"){showScene("pasear");pop(520)}
     else if(a==="dormir"){showScene("dormir",0);pop(330)}
-    else{jump();hearts(a==="caricias"?9:6);pop(660)}
+    else if(a==="caricias"){showScene("salto",2600);hearts(11);pop(700)}
+    else{jump();hearts(6);pop(660)}
     if(d.msg)toast("💛 "+d.msg);
   }catch(e){toast(e.message)}
 }
 document.querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>act(b.dataset.act));
-$("app").addEventListener("click",e=>{
-  if(e.target.classList.contains("scene")&&sess){hearts(6);jump();pop(760)}
-});
 $("roleSol").onclick=()=>{roleSel="sol";$("roleSol").classList.add("sel");$("roleLuna").classList.remove("sel")};
 $("roleLuna").onclick=()=>{roleSel="luna";$("roleLuna").classList.add("sel");$("roleSol").classList.remove("sel")};
 $("btnShowJoin").onclick=()=>{$("joinBox").style.display="block"};
