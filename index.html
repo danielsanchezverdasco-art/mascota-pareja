@@ -6,6 +6,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Mascota">
 <link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
 <style>
+#stage3d{position:absolute;inset:0;z-index:1}#stage3d canvas{display:block;width:100%;height:100%}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;background:#7a4a2b}
 #app{position:relative;max-width:480px;height:100dvh;margin:0 auto;overflow:hidden;background:#bfe3f5}
@@ -86,7 +87,7 @@ h1{margin:0;color:#fff;font-size:30px;font-weight:900;letter-spacing:.2px;text-s
 @keyframes kibbleFall{to{transform:translateY(120px) rotate(160deg);opacity:0}}
 .pawprint{position:absolute;z-index:8;font-size:24px;pointer-events:none;animation:pawFade 2s ease-out forwards}
 @keyframes pawFade{to{transform:translateY(26px) scale(1.3);opacity:0}}
-#brain{position:absolute;left:50%;top:15%;transform:translateX(-50%);z-index:7;background:rgba(255,255,255,.92);color:#4a3423;font-weight:800;font-size:14px;border-radius:20px;padding:9px 14px;max-width:82%;text-align:center;box-shadow:0 8px 22px rgba(0,0,0,.18);pointer-events:none}
+#brain{position:absolute;left:50%;top:14.5%;font-size:12.5px;transform:translateX(-50%);z-index:7;background:rgba(255,255,255,.92);color:#4a3423;font-weight:800;font-size:14px;border-radius:20px;padding:7px 12px;max-width:72%;text-align:center;box-shadow:0 8px 22px rgba(0,0,0,.18);pointer-events:none}
 #brain small{display:block;color:#9a7a5f;font-size:11px;text-transform:uppercase;letter-spacing:.6px}
 #night{position:absolute;inset:0;z-index:3;background:linear-gradient(180deg,rgba(20,35,90,.42),rgba(10,15,50,.30));pointer-events:none;opacity:0;transition:opacity 1s}
 .menuGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -95,28 +96,7 @@ h1{margin:0;color:#fff;font-size:30px;font-weight:900;letter-spacing:.2px;text-s
 @media (max-height:700px){.ring{width:40px;height:40px;font-size:21px}h1{font-size:26px}}
 </style></head><body>
 <div id="app">
-  <img class="scene on" id="sc-husky" src="assets/husky.webp" alt="">
-  <img class="scene" id="sc-comer" src="assets/comer.webp" alt="">
-  <img class="scene" id="sc-bano" src="assets/bano.webp" alt="">
-  <img class="scene" id="sc-jugar" src="assets/jugar.webp" alt="">
-  <img class="scene" id="sc-pasear" src="assets/pasear.webp" alt="">
-  <img class="scene" id="sc-dormir" src="assets/dormir.webp" alt="">
-  <img class="scene" id="sc-parpadeo" src="assets/parpadeo.webp" alt="">
-  <img class="scene" id="sc-mirada" src="assets/mirada.webp" alt="">
-  <img class="scene" id="sc-salto" src="assets/salto.webp" alt="">
-  <img class="scene" id="sc-empacho" src="assets/empacho.webp" alt="">
-  <img class="scene" id="sc-comida-pienso" src="assets/comida-pienso.webp" alt="">
-  <img class="scene" id="sc-comida-pollo" src="assets/comida-pollo.webp" alt="">
-  <img class="scene" id="sc-comida-salmon" src="assets/comida-salmon.webp" alt="">
-  <img class="scene" id="sc-comida-fruta" src="assets/comida-fruta.webp" alt="">
-  <img class="scene" id="sc-juguete-pollo" src="assets/juguete-pollo.webp" alt="">
-  <img class="scene" id="sc-juguete-cuerda" src="assets/juguete-cuerda.webp" alt="">
-  <img class="scene" id="sc-juguete-peluche" src="assets/juguete-peluche.webp" alt="">
-  <img class="scene" id="sc-juguete-frisbee" src="assets/juguete-frisbee.webp" alt="">
-  <img class="scene" id="sc-aseo-lavar" src="assets/aseo-lavar.webp" alt="">
-  <img class="scene" id="sc-aseo-peinar" src="assets/aseo-peinar.webp" alt="">
-  <img class="scene" id="sc-aseo-unas" src="assets/aseo-unas.webp" alt="">
-  <img class="scene" id="sc-aseo-secar" src="assets/aseo-secar.webp" alt="">
+  <div id="stage3d" aria-label="Tu perro 3D en su salón"></div>
   <div id="night"></div><div id="brain" style="display:none"></div>
   <div id="touch" aria-label="Toca a tu mascota"></div>
   <div id="shade"></div>
@@ -132,7 +112,7 @@ h1{margin:0;color:#fff;font-size:30px;font-weight:900;letter-spacing:.2px;text-s
     <div class="pill">
       <button id="btnCoins" aria-label="Monedas">🪙</button><div class="coins" id="coins">0</div>
       <button id="btnShop" aria-label="Mejoras">👕</button>
-      <button id="btnShare" aria-label="Compartir">💌</button><button id="btnMsg" aria-label="Mensaje vía mascota">✉️</button><button id="btnInstall" aria-label="Poner en pantalla de inicio">📱</button>
+      <button id="btnShare" aria-label="Compartir">💌</button><button id="btnTrucos" aria-label="Trucos">🎓</button><button id="btnMsg" aria-label="Mensaje vía mascota">✉️</button><button id="btnInstall" aria-label="Poner en pantalla de inicio">📱</button>
     </div>
   </div>
     <div class="bottom">
@@ -141,7 +121,7 @@ h1{margin:0;color:#fff;font-size:30px;font-weight:900;letter-spacing:.2px;text-s
     <button class="stat" data-act="banar" id="statBanar"><div class="ring blue">🚿</div><span class="pct blue" id="pctDuc">0 %</span><small>Ducha</small></button>
   </div>
   <div class="actions">
-    <button data-act="pasear" id="btnPasear">🦮 Pasear</button>
+    <button id="btnLlamar">📣 ¡Ven!</button><button data-act="pasear" id="btnPasear">🦮 Pasear</button>
     <button data-act="jugar" id="btnJugar">🎾 Jugar</button>
     <button data-act="dormir" id="btnDormir">🌙 Dormir</button>
   </div>
@@ -188,6 +168,8 @@ h1{margin:0;color:#fff;font-size:30px;font-weight:900;letter-spacing:.2px;text-s
   <div class="sheet" id="sheetShop"><div class="card"><h2>👕 Mejoras entre los dos</h2><p id="shopCoins"></p><div class="shop" id="shop"></div><button class="ghost" data-close>Cerrar</button></div></div>
   <div class="sheet" id="sheetShare"><div class="card"><h2>💌 Invita a tu pareja</h2><p>Comparte este código o enlace y cuidáis al mismo perro, cada uno desde su móvil.</p><div class="code" id="shareCode"></div><button class="big" id="btnCopy">Copiar enlace</button><button class="ghost" data-close>Cerrar</button></div></div>
 </div>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/"}}</script>
+<script type="module" src="game3d.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const API_HOSTS=["https://mascota.recurretumulta.online","https://mascota-pareja.danielsanchezverdasco.workers.dev"];
@@ -216,32 +198,19 @@ function pop(f=620){try{const ctx=pop.ctx||(pop.ctx=new (window.AudioContext||wi
 function fx(cls,txt,n,left,top,size){const app=$("app");for(let i=0;i<n;i++){const e=document.createElement("div");e.className=cls;e.textContent=txt;e.style.left=(left+Math.random()*22)+"%";e.style.top=(top+Math.random()*8)+"%";if(size){const z=size+Math.random()*22;e.style.width=z+"px";e.style.height=z+"px"}e.style.animationDelay=(i*0.16)+"s";app.appendChild(e);setTimeout(()=>e.remove(),3000)}}
 function showScene(name,hold=6500){
   currentScene=name;
-  document.querySelectorAll(".scene").forEach(s=>{s.classList.toggle("on",s.id==="sc-"+name);});
-  const animMap={comer:1,jugar:1,pasear:1,bano:1,empacho:1,dormir:1}; if(name.includes("-"))animMap[name]=1;
+  if(window.pet3d)window.pet3d.act(name);
   clearInterval(fxTimer);
   const spawn=()=>{
-    if(name==="bano"||name==="aseo-lavar")fx("bubble","",7,32,60,14);
-    else if(name.startsWith("jugar")||name.startsWith("juguete"))fx("ballfly","🎾",1,14,64);
-    else if(name.startsWith("comer")||name.startsWith("comida"))fx("kibble","🟤",4,52,52);
-    else if(name==="pasear")fx("pawprint","🐾",2,30,76);
+    if(name==="bano"||name==="aseo-lavar")fx("bubble","",5,32,60,14);
     else if(name==="dormir")fx("zzz","Z",2,58,36);
     else if(name==="empacho")fx("zzz","💨",1,58,44);
   };
-  if(animMap[name]){spawn();fxTimer=setInterval(spawn,name==="jugar"?1600:1100)}
+  if(["bano","aseo-lavar","dormir","empacho"].includes(name)){spawn();fxTimer=setInterval(spawn,1400)}
   clearTimeout(sceneTimer);
-  if(hold>0){actionUntil=Date.now()+hold;sceneTimer=setTimeout(()=>{actionUntil=0;if(state&&!state.sleeping)showScene("husky",0)},hold)}
-  else if(name==="husky"||name==="dormir")actionUntil=0;
+  if(hold>0){actionUntil=Date.now()+hold;sceneTimer=setTimeout(()=>{actionUntil=0},hold)}
+  else actionUntil=0;
 }
-/* Cámara quieta: solo cambia la pose del perro (fotogramas), nunca la pantalla. */
-const appEl=$("app");let downAt=0,lastHeart=0;
-const idleSeq=["husky","husky","parpadeo","husky","mirada","husky","husky","parpadeo","mirada","husky"];
-let idleIdx=0;
-setInterval(()=>{
-  if(!sess||!state||state.sleeping||Date.now()<actionUntil)return;
-  if(!["husky","parpadeo","mirada"].includes(currentScene))return;
-  idleIdx=(idleIdx+1)%idleSeq.length;
-  showScene(idleSeq[idleIdx],0);
-},650);
+const appEl=$("app");
 function heartsAt(x,y,n=7){
   const r=appEl.getBoundingClientRect();
   for(let i=0;i<n;i++){const h=document.createElement("div");h.className="heart";h.textContent=["💛","💗","✨","🐾"][i%4];
@@ -252,10 +221,10 @@ function reactTouch(x,y){
   if(!sess)return;
   heartsAt(x,y,9);pop(760);
   if(state&&state.sleeping){return}
-  if(Date.now()>=actionUntil){showScene("salto",1100);setTimeout(()=>{if(Date.now()>=actionUntil-50&&state&&!state.sleeping)showScene("husky",0)},1150)}
+  if(window.pet3d)window.pet3d.touch();
 }
 const touchEl=$("touch");
-touchEl.addEventListener("pointerdown",e=>{downAt=Date.now();touchEl.setPointerCapture(e.pointerId);reactTouch(e.clientX,e.clientY)});
+touchEl.addEventListener("pointerdown",e=>{downAt=Date.now();touchEl.setPointerCapture(e.pointerId);const r=appEl.getBoundingClientRect();if((e.clientY-r.top)/r.height>.68&&window.pet3d)window.pet3d.goTo((e.clientX-r.left)/r.width-.5);reactTouch(e.clientX,e.clientY)});
 touchEl.addEventListener("pointermove",e=>{
   if(!downAt)return;
   if(Date.now()-lastHeart>320){lastHeart=Date.now();heartsAt(e.clientX,e.clientY,2)}
@@ -298,11 +267,10 @@ function render(st,fromPoll){
         if(st.brain.desire==="comida")showScene("comida-pienso",4200);
         else if(st.brain.desire==="juego")showScene("juguete-pollo",4200);
         else if(st.brain.desire==="dormir")showScene("dormir",4200);
-        else if(st.brain.desire==="ladra"){showScene("salto",1800);pop(300)}
-        else if(st.brain.desire==="ignora")showScene("mirada",3200);
+        else if(st.brain.desire==="ladra"){if(window.pet3d)window.pet3d.act("cuddle");pop(300)}
+        else if(st.brain.desire==="ignora"){/* se pone tontito: usa ¡Ven! */}
       }}}
-  if(st.sleeping&&Date.now()>=actionUntil)showScene("dormir",0);
-  else if(!st.sleeping&&currentScene==="dormir")showScene("husky",0);
+  if(window.pet3d)window.pet3d.setSleeping(!!st.sleeping);
   const newest=st.log[0];
   if(fromPoll&&newest&&newest.t>lastLogT&&lastLogT>0&&newest.who&&st.players[me]&&newest.who!==st.players[me].name){
     toast("💌 "+newest.who+" "+newest.text); hearts(5);
@@ -416,6 +384,8 @@ $("btnDoInstall").onclick=async()=>{
   else toast("Usa el menú del navegador: Añadir a pantalla de inicio 📱");
 };
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+$("btnTrucos").onclick=()=>{if(window.pet3d)window.pet3d.trick();pop(700);toast("🎓 ¡Truco!")};
+$("btnLlamar").onclick=()=>{if(window.pet3d)window.pet3d.call();pop(880);toast("📣 ¡"+(state?state.petName:"Ven")+"! Ven aquí 🐾")};
 boot();
 setInterval(async()=>{if(sess){try{const d=await api("/api/state",sess);render(d.state,true)}catch(e){}}},2500);
 window.render_game_to_text=()=>JSON.stringify(state);
