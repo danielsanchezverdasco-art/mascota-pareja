@@ -132,7 +132,7 @@ h1{margin:0;color:#fff;font-size:30px;font-weight:900;letter-spacing:.2px;text-s
     <div class="pill">
       <button id="btnCoins" aria-label="Monedas">🪙</button><div class="coins" id="coins">0</div>
       <button id="btnShop" aria-label="Mejoras">👕</button>
-      <button id="btnShare" aria-label="Compartir">💌</button><button id="btnInstall" aria-label="Poner en pantalla de inicio">📱</button>
+      <button id="btnShare" aria-label="Compartir">💌</button><button id="btnMsg" aria-label="Mensaje vía mascota">✉️</button><button id="btnInstall" aria-label="Poner en pantalla de inicio">📱</button>
     </div>
   </div>
     <div class="bottom">
@@ -163,6 +163,12 @@ h1{margin:0;color:#fff;font-size:30px;font-weight:900;letter-spacing:.2px;text-s
   <p><b>Android (Chrome):</b> toca el botón de abajo o menú ⋮ → «Añadir a pantalla de inicio» / «Instalar app».</p>
   <p><b>iPhone (Safari):</b> botón Compartir → «Añadir a pantalla de inicio».</p>
   <button class="big" id="btnDoInstall">Poner en pantalla de inicio</button><button class="ghost" data-close>Cerrar</button></div></div>
+  <div class="sheet" id="sheetMsg"><div class="card"><h2>✉️ Mensaje vía vuestro perro</h2>
+  <p>Escribe corto y al grano. Él se lo lleva a tu pareja y le avisa en su móvil.</p>
+  <label>Tu mensaje (máx. 120)</label><input id="inMsg" maxlength="120" placeholder="Ej.: Te quiero. ¿Cenamos fuera?">
+  <button class="big" id="btnSendMsg">Que se lo lleve 🐾</button>
+  <h2 style="margin-top:18px">💌 Mensajes entre los dos</h2><div class="log" id="msgLog"></div>
+  <button class="ghost" data-close>Cerrar</button></div></div>
   <div id="welcome"><div class="card">
     <h2>🐾 Adoptad vuestro husky</h2>
     <p>Un solo perro para los dos, sincronizado en vivo en vuestros móviles. Elegid su nombre entre los dos.</p>
@@ -279,6 +285,12 @@ function render(st,fromPoll){
   }).join("");
   $("log").innerHTML=st.log.map(l=>`<div>${l.who?"<b>"+l.who+"</b> ":""}${l.text}<span>${new Date(l.t).toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"})}</span></div>`).join("")||"<div>Todavía nada</div>";
   $("shareCode").textContent=st.code;
+  $("msgLog").innerHTML=(st.messages||[]).map(m=>`<div>💌 <b>${m.from}</b>: ${m.text}<span>${new Date(m.t).toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"})}</span></div>`).join("")||"<div>Todavía ningún mensaje</div>";
+  const newestMsg=(st.messages||[])[0];
+  if(fromPoll&&newestMsg&&newestMsg.t>(window._msgT||0)&&(window._msgT||0)>0&&st.players[me]&&newestMsg.from!==st.players[me].name){
+    toast("💌 "+st.petName+" te trae un mensaje de "+newestMsg.from+": "+newestMsg.text);showScene("salto",3200);hearts(10);pop(820);
+  }
+  if(newestMsg)window._msgT=Math.max(window._msgT||0,newestMsg.t);
   const hour=new Date().getHours(); $("night").style.opacity=(hour>=21||hour<7)?1:0;
   if(st.brain){const br=$("brain");br.style.display="block";br.innerHTML="<small>💭 "+st.petName+" está "+st.brain.mood+"</small>"+st.brain.text;
     if(window._brainSeq!==st.brain.seq){window._brainSeq=st.brain.seq;
@@ -391,6 +403,12 @@ async function boot(){
 }
 let deferredInstall=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e});
+$("btnMsg").onclick=()=>$("sheetMsg").classList.add("open");
+$("btnSendMsg").onclick=async()=>{
+  const text=$("inMsg").value.trim(); if(!text)return toast("Escribe un mensaje corto ✉️");
+  try{const d=await api("/api/message",{...sess,text});$("inMsg").value="";render(d.state);showScene("salto",3200);hearts(10);pop(820);toast("🐾 Se lo lleva a tu pareja 💌")}
+  catch(e){toast(e.message)}
+};
 $("btnInstall").onclick=()=>$("sheetInstall").classList.add("open");
 $("btnDoInstall").onclick=async()=>{
   if(deferredInstall){deferredInstall.prompt();const r=await deferredInstall.userChoice;deferredInstall=null;
