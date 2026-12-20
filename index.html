@@ -1,6 +1,10 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Nuestra mascota</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#f58a2e">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Mascota">
+<link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;background:#7a4a2b}
@@ -128,7 +132,7 @@ h1{margin:0;color:#fff;font-size:30px;font-weight:900;letter-spacing:.2px;text-s
     <div class="pill">
       <button id="btnCoins" aria-label="Monedas">🪙</button><div class="coins" id="coins">0</div>
       <button id="btnShop" aria-label="Mejoras">👕</button>
-      <button id="btnShare" aria-label="Compartir">💌</button>
+      <button id="btnShare" aria-label="Compartir">💌</button><button id="btnInstall" aria-label="Poner en pantalla de inicio">📱</button>
     </div>
   </div>
     <div class="bottom">
@@ -154,6 +158,11 @@ h1{margin:0;color:#fff;font-size:30px;font-weight:900;letter-spacing:.2px;text-s
   <div class="sheet" id="sheetAseo"><div class="card"><h2>🛁 Baño y aseo</h2><p>🌙 Luna le cuida el pelo y las uñas.</p><div class="menuGrid">
     <button data-sub="aseo-lavar">🛁 Lavar<small>limpieza al 100%</small></button><button data-sub="aseo-peinar">🪮 Peinar<small>pelo suave, le encanta</small></button>
     <button data-sub="aseo-unas">✂️ Cortar uñas<small>con cuidado, +salud</small></button><button data-sub="aseo-secar">🧖 Secar con toalla<small>calentito y feliz</small></button></div><button class="ghost" data-close>Cerrar</button></div></div>
+  <div class="sheet" id="sheetInstall"><div class="card"><h2>📱 Poner en pantalla de inicio</h2>
+  <p>Como acceso directo a pantalla completa, con su icono husky, igual que una app. La web no permite un widget vivo nativo como el de tu captura; esto es lo más parecido posible sin instalar de tienda.</p>
+  <p><b>Android (Chrome):</b> toca el botón de abajo o menú ⋮ → «Añadir a pantalla de inicio» / «Instalar app».</p>
+  <p><b>iPhone (Safari):</b> botón Compartir → «Añadir a pantalla de inicio».</p>
+  <button class="big" id="btnDoInstall">Poner en pantalla de inicio</button><button class="ghost" data-close>Cerrar</button></div></div>
   <div id="welcome"><div class="card">
     <h2>🐾 Adoptad vuestro husky</h2>
     <p>Un solo perro para los dos, sincronizado en vivo en vuestros móviles. Elegid su nombre entre los dos.</p>
@@ -380,6 +389,15 @@ async function boot(){
   }
   $("welcome").classList.add("open");
 }
+let deferredInstall=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e});
+$("btnInstall").onclick=()=>$("sheetInstall").classList.add("open");
+$("btnDoInstall").onclick=async()=>{
+  if(deferredInstall){deferredInstall.prompt();const r=await deferredInstall.userChoice;deferredInstall=null;
+    toast(r.outcome==="accepted"?"¡Ya está en vuestra pantalla de inicio! 🐾":"Cuando quieras, desde el menú del navegador 📱");$("sheetInstall").classList.remove("open");}
+  else toast("Usa el menú del navegador: Añadir a pantalla de inicio 📱");
+};
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 boot();
 setInterval(async()=>{if(sess){try{const d=await api("/api/state",sess);render(d.state,true)}catch(e){}}},2500);
 window.render_game_to_text=()=>JSON.stringify(state);
